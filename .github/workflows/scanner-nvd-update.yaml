@@ -14,7 +14,6 @@ jobs:
   fetch-nvd-feeds:
     runs-on: ubuntu-24.04
     if: >
-      github.repository_owner == 'stackrox' &&
       github.event_name == 'schedule' ||
       github.event_name == 'workflow_dispatch' ||
       (github.event_name == 'pull_request')
