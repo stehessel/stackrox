@@ -17,8 +17,7 @@ jobs:
       github.repository_owner == 'stackrox' &&
       github.event_name == 'schedule' ||
       github.event_name == 'workflow_dispatch' ||
-      (github.event_name == 'pull_request' &&
-       contains(github.event.pull_request.labels.*.name, 'pr-update-scanner-nvd'))
+      (github.event_name == 'pull_request')
 
     steps:
     - name: Checkout repository
@@ -56,8 +55,7 @@ jobs:
     if: >
       github.event_name == 'schedule' ||
       github.event_name == 'workflow_dispatch' ||
-      (github.event_name == 'pull_request' &&
-       contains(github.event.pull_request.labels.*.name, 'pr-update-scanner-nvd'))
+      (github.event_name == 'pull_request')
 
     steps:
     - name: Checkout repository
@@ -101,8 +99,7 @@ jobs:
     - fetch-nvd-feeds
     runs-on: ubuntu-24.04
     if: >-
-      github.event_name == 'pull_request' &&
-      contains(github.event.pull_request.labels.*.name, 'pr-update-scanner-nvd')
+      github.event_name == 'pull_request'
     steps:
     # Checkout master to get the latest local actions
     - name: Checkout repository
